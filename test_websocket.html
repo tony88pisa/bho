@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test WebSocket</title>
+</head>
+<body>
+    <h1>Test Connessione WebSocket</h1>
+    <div id="status">Disconnesso</div>
+    <div id="events"></div>
+    
+    <script>
+        const ws = new WebSocket('ws://localhost:8001/ws');
+        const statusDiv = document.getElementById('status');
+        const eventsDiv = document.getElementById('events');
+        
+        ws.onopen = function() {
+            statusDiv.textContent = 'Connesso!';
+            statusDiv.style.color = 'green';
+            console.log('WebSocket connesso');
+        };
+        
+        ws.onmessage = function(event) {
+            console.log('Messaggio ricevuto:', event.data);
+            const eventDiv = document.createElement('div');
+            eventDiv.textContent = event.data;
+            eventsDiv.appendChild(eventDiv);
+        };
+        
+        ws.onclose = function() {
+            statusDiv.textContent = 'Disconnesso';
+            statusDiv.style.color = 'red';
+            console.log('WebSocket disconnesso');
+        };
+        
+        ws.onerror = function(error) {
+            statusDiv.textContent = 'Errore: ' + error;
+            statusDiv.style.color = 'red';
+            console.error('Errore WebSocket:', error);
+        };
+    </script>
+</body>
+</html>

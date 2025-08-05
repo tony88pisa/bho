@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test WebSocket Dashboard</title>
+</head>
+<body>
+    <h1>Test Connessione WebSocket Dashboard</h1>
+    <div id="status">Connessione in corso...</div>
+    <div id="messages"></div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const messagesDiv = document.getElementById('messages');
+        
+        // Test connessione WebSocket con endpoint dashboard
+        const ws = new WebSocket('ws://localhost:8001/ws/mission_control');
+        
+        ws.onopen = function(event) {
+            statusDiv.innerHTML = '✅ Connesso al WebSocket Dashboard!';
+            statusDiv.style.color = 'green';
+            
+            // Invia un messaggio di test
+            ws.send(JSON.stringify({command: 'PING', type: 'test'}));
+        };
+        
+        ws.onmessage = function(event) {
+            const message = document.createElement('div');
+            message.innerHTML = '📨 Messaggio ricevuto: ' + event.data;
+            messagesDiv.appendChild(message);
+        };
+        
+        ws.onerror = function(error) {
+            statusDiv.innerHTML = '❌ Errore WebSocket: ' + error;
+            statusDiv.style.color = 'red';
+            console.error('WebSocket error:', error);
+        };
+        
+        ws.onclose = function(event) {
+            statusDiv.innerHTML = '🔌 WebSocket disconnesso: ' + event.code + ' - ' + event.reason;
+            statusDiv.style.color = 'orange';
+        };
+    </script>
+</body>
+</html>
